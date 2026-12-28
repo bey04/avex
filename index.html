@@ -105,7 +105,7 @@ img.in{animation:show .6s cubic-bezier(.16,1,.3,1)}
 /* Categories */
 .cats{padding:clamp(3rem,6.5vw,6rem) 0 clamp(2.6rem,5vw,4.6rem)}
 .cats header,.band>header{text-align:center;margin:0 auto clamp(1.6rem,3.2vw,2.8rem);max-width:46rem}
-.cats h2,.band h2,.sheet h2,.end h2{font-size:var(--step-3);font-weight:700}
+.cats h2,.band h2,.end h2{font-size:var(--step-3);font-weight:700}
 .cats header p{margin-top:.7rem;color:var(--muted)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .cat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(1.5rem,2.6vw,2.3rem) 1rem;border-radius:var(--radius);background:var(--sand);text-decoration:none;transition:translate .35s cubic-bezier(.16,1,.3,1)}
@@ -116,18 +116,6 @@ img.in{animation:show .6s cubic-bezier(.16,1,.3,1)}
 .cat .m{color:var(--on-sand);font-size:.98rem;text-wrap:balance;margin-bottom:.8rem}
 .cat .from{margin-top:auto;font-weight:700;font-variant-numeric:tabular-nums}
 
-/* Price list with its picture */
-.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:clamp(3rem,6.5vw,6rem);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);scroll-margin-top:0}
-.sheet{padding:clamp(1.4rem,3.4vw,3rem)}
-.grp h3{font-size:1rem;font-weight:700;letter-spacing:0;margin:1.5rem 0 .2rem}
-.list a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);text-decoration:none;transition:border-color .2s}
-.list .p{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
-.list a:hover,.list a.on{border-color:var(--ink)}
-.list a.on .n{font-weight:600}.list a.on .p{color:var(--ink)}
-.stage{position:sticky;top:0;align-self:start;height:min(100svh,100%);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
-.stage .pic{height:100%}
-.cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;border-right:1px solid var(--line);background:var(--panel)}
-.cap p{display:grid}.cap strong{font-size:1.15rem;line-height:1.25}.cap span{font-variant-numeric:tabular-nums}
 
 /* Picture tiles. Multiply is only for photos shot on white; cut-outs keep their true colour. */
 .pic{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);background:var(--sand);overflow:hidden;min-height:0}
@@ -143,6 +131,7 @@ img[src*=lenovo],img[src*=bag-inside]{mix-blend-mode:multiply}.pair .pic+.pic{ba
 .about{margin:.5rem auto 0;max-width:58ch;color:var(--muted)}
 
 /* Category buttons stay in reach while the catalogue scrolls */
+.catalog{scroll-margin-top:-60px}
 .chips{position:sticky;top:0;z-index:8;display:flex;gap:.5rem;justify-content:safe center;margin:0 calc(-1*var(--pad));padding:.6rem var(--pad);background:var(--canvas);border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:44px;padding:.4rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);font:500 1rem/1.2 Geologica,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .2s}
@@ -226,7 +215,6 @@ details[open] summary .icon{transform:rotate(180deg)}
   .arch{grid-column:1/-1;grid-row:2/4;width:min(62vw,21rem);height:clamp(17rem,74vw,27rem);margin-top:1.2rem}
   .play{grid-column:2;grid-row:2;width:5.4rem;font-size:.85rem;margin-top:1.4rem;z-index:1}.play i{width:54px;height:54px}.play .icon{width:22px;height:22px}
   .pager{grid-column:2;grid-row:3;z-index:1}.pager button{min-width:48px;min-height:44px}
-  .prices{display:block}.stage{display:none}.list a.on:not(:hover){border-color:var(--line)}.list a.on .n{font-weight:400}.list a.on .p{color:var(--muted)}
   .c6.side{display:flex}.c6.side .pic{height:clamp(240px,56vw,400px);min-height:0}
 }
 @media(max-width:640px){
@@ -237,7 +225,7 @@ details[open] summary .icon{transform:rotate(180deg)}
   .card .pic,.card.side.c3 .pic,.r2 .pic{height:min(62vw,250px)}
   .r2 .pic{height:min(78vw,320px)}
   .four{gap:.7rem}.cat{padding:1.2rem .7rem}.cat strong{font-size:1.08rem}.cat .icon{width:42px;height:42px;margin:.9rem 0}.cat .m{font-size:.9rem}
-  .arch{justify-self:start;width:min(100% - 6rem,21rem)}.sheet{padding:1.3rem 1.1rem}
+  .arch{justify-self:start;width:min(100% - 6rem,21rem)}
   .now{padding-left:2.6rem}.now::before{width:1.8rem}.now .btn{min-width:0;width:100%}
   .facts{gap:.6rem 1rem;font-size:.86rem;justify-content:space-between}.facts>div{gap:.6rem}.facts b{font-size:1.1rem}.thumbs{display:none}
   .banks .pic{height:calc(242*var(--mm))}.banks{--mm:1.12px}
@@ -269,14 +257,14 @@ details[open] summary .icon{transform:rotate(180deg)}
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.500 5.800v12.400L18.500 12z"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="3.600"/></symbol>
 </svg>
-<a class="skip" href="#list"><span lang="tg">Ба рӯйхати молҳо</span><span lang="ru">К списку товаров</span></a>
+<a class="skip" href="#catalog"><span lang="tg">Ба рӯйхати молҳо</span><span lang="ru">К списку товаров</span></a>
 <div class="intro" id="top">
 <header class="top">
 <a class="logo" href="#top" aria-label="Avex"><svg viewBox="0 0 48 34" width="40" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 27H2M6 27V5a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v3"/><rect x="31" y="12" width="14" height="20" rx="3"/><path d="M39 17l-3 5h4l-3 5" stroke="var(--accent)" stroke-width="2.2"/></svg><span>Avex</span></a>
 <nav aria-label="Avex"><a href="#sound"><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span></a><a href="#power"><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span></a><a href="#laptop"><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></a><a href="#phone"><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></a></nav>
 <div class="lang" role="group" aria-label="Язык / Забон"><button type="button" data-set="ru" aria-pressed="true">Рус</button><button type="button" data-set="tg" aria-pressed="false">Тоҷ</button></div>
 <a class="btn dark tel" href="tel:+992926107200">92 610 72 00</a>
-<a class="btn sun sq" href="#list" aria-label="Все цены" data-label-tg="Нархнома" data-label-ru="Все цены"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></a>
+<a class="btn sun sq" href="#catalog" aria-label="Все товары" data-label-tg="Ҳамаи молҳо" data-label-ru="Все товары"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></a>
 </header>
 <section class="hero">
 <h1><span lang="tg">Аксессуар барои телефон ва ноутбук</span><span lang="ru">Аксессуары для телефона и ноутбука</span></h1>
@@ -288,10 +276,10 @@ details[open] summary .icon{transform:rotate(180deg)}
 <div class="arch"><img id="now-img" src="images/buds6.webp" width="775" height="937" alt="Redmi Buds 6" data-tg="Redmi Buds 6" data-ru="Redmi Buds 6" fetchpriority="high"></div>
 <a class="play" href="https://www.instagram.com/avex.tj/" target="_blank" rel="noopener"><i><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></i><span><span lang="tg">Видео дар Instagram</span><span lang="ru">Видео в Instagram</span></span></a>
 <div class="pager" role="group" aria-label="Товары" data-label-tg="Молҳо" data-label-ru="Товары">
-<button type="button" data-id="buds6" data-img="images/buds6.webp" data-w="775" data-h="937" aria-pressed="true" aria-label="Redmi Buds 6" data-label-tg="Redmi Buds 6" data-label-ru="Redmi Buds 6">01</button>
-<button type="button" data-id="pb67" data-img="images/pb67.webp" data-w="360" data-h="1077" aria-pressed="false" aria-label="Повербанк Xiaomi 20 000 мАч, 67 Вт" data-label-tg="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-label-ru="Повербанк Xiaomi 20 000 мАч, 67 Вт">02</button>
-<button type="button" data-id="mouse" data-img="images/mouse.webp" data-w="736" data-h="1100" aria-pressed="false" aria-label="Беспроводная мышь Xiaomi" data-label-tg="Мышкаи бесими Xiaomi" data-label-ru="Беспроводная мышь Xiaomi">03</button>
-<button type="button" data-id="holder" data-img="images/holder.webp" data-w="784" data-h="1100" aria-pressed="false" aria-label="Держатель телефона на шею" data-label-tg="Держатели телефон ба гардан" data-label-ru="Держатель телефона на шею">04</button>
+<button type="button" data-id="buds6" data-name-tg="Redmi Buds 6" data-name-ru="Redmi Buds 6" data-img="images/buds6.webp" data-w="775" data-h="937" aria-pressed="true" aria-label="Redmi Buds 6" data-label-tg="Redmi Buds 6" data-label-ru="Redmi Buds 6">01</button>
+<button type="button" data-id="pb67" data-name-tg="Xiaomi 20 000 мАч, 67 Вт" data-name-ru="Xiaomi 20 000 мАч, 67 Вт" data-img="images/pb67.webp" data-w="360" data-h="1077" aria-pressed="false" aria-label="Повербанк Xiaomi 20 000 мАч, 67 Вт" data-label-tg="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-label-ru="Повербанк Xiaomi 20 000 мАч, 67 Вт">02</button>
+<button type="button" data-id="mouse" data-name-tg="Мышкаи бесими Xiaomi" data-name-ru="Беспроводная мышь Xiaomi" data-img="images/mouse.webp" data-w="736" data-h="1100" aria-pressed="false" aria-label="Беспроводная мышь Xiaomi" data-label-tg="Мышкаи бесими Xiaomi" data-label-ru="Беспроводная мышь Xiaomi">03</button>
+<button type="button" data-id="holder" data-name-tg="Держатели телефон ба гардан" data-name-ru="Держатель телефона на шею" data-img="images/holder.webp" data-w="784" data-h="1100" aria-pressed="false" aria-label="Держатель телефона на шею" data-label-tg="Держатели телефон ба гардан" data-label-ru="Держатель телефона на шею">04</button>
 </div>
 </section>
 </div>
@@ -304,33 +292,6 @@ details[open] summary .icon{transform:rotate(180deg)}
 <a class="cat" href="#laptop"><strong><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></strong><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span class="m"><span lang="tg">Хаб, камера, мышка, сумка, кулер</span><span lang="ru">Хаб, камера, мышь, сумка, кулер</span></span><span class="from"><span lang="tg">аз 70 сомонӣ</span><span lang="ru">от 70 сомони</span></span></a>
 <a class="cat" href="#phone"><strong><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></strong><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="m"><span lang="tg">Держатели гардан</span><span lang="ru">Держатель на шею</span></span><span class="from"><span lang="tg">аз 65 сомонӣ</span><span lang="ru">от 65 сомони</span></span></a>
 </div></section>
-
-<section class="prices" id="list">
-<aside class="stage">
-<div class="pic flush"><img id="stage-img" src="images/buds8.webp" width="747" height="799" alt="" loading="lazy"></div>
-<div class="cap"><p><strong id="stage-name">Redmi Buds 8</strong><span id="stage-price">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></p><a class="btn tg" href="https://t.me/+992926107200?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%3A%20Redmi%20Buds%208.%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8%3F" target="_blank" rel="noopener" data-tg="Redmi Buds 8" data-ru="Redmi Buds 8" id="stage-tg"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Харидан</span><span lang="ru">Купить</span></span></a></div>
-</aside>
-<div class="sheet"><h2><span lang="tg">Нархнома</span><span lang="ru">Все цены</span></h2>
-<ul class="list">
-<li class="grp"><h3><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span></h3><ul>
-<li><a href="#buds8" data-img="images/buds8.webp" data-kind="flush" data-w="747" data-h="799"><span class="n">Redmi Buds 8</span><span class="p">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#buds6" data-img="images/buds6.webp" data-kind="cut" data-w="775" data-h="937"><span class="n">Redmi Buds 6</span><span class="p">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#lenovo" data-img="images/lenovo-ea269.webp" data-kind="cut" data-w="485" data-h="674"><span class="n">Lenovo EA269</span><span class="p">115 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li></ul></li>
-<li class="grp"><h3><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span></h3><ul>
-<li><a href="#pb10" data-img="images/pb10.webp" data-kind="cut" data-w="448" data-h="1100"><span class="n">Xiaomi 10 000 мАч, 22,5 Вт</span><span class="p">205 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#pb22" data-img="images/pb22.webp" data-kind="cut" data-w="423" data-h="1100"><span class="n">Xiaomi 20 000 мАч, 22,5 Вт</span><span class="p">235 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#pb33" data-img="images/pb33.webp" data-kind="cut" data-w="423" data-h="1100"><span class="n">Xiaomi 20 000 мАч, 33 Вт</span><span class="p">305 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#pb67" data-img="images/pb67.webp" data-kind="cut" data-w="360" data-h="1077"><span class="n">Xiaomi 20 000 мАч, 67 Вт</span><span class="p">340 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li></ul></li>
-<li class="grp"><h3><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></h3><ul>
-<li><a href="#hub" data-img="images/hub.webp" data-kind="cover" data-w="1100" data-h="707"><span class="n"><span lang="tg">Хаби Type-C, 6 дар 1</span><span lang="ru">Хаб Type-C, 6 в 1</span></span><span class="p">70 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#webcam" data-img="images/webcam.webp" data-kind="cover" data-w="790" data-h="560"><span class="n"><span lang="tg">Веб-камераи UGREEN CM925</span><span lang="ru">Веб-камера UGREEN CM925</span></span><span class="p">175 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#mouse" data-img="images/mouse.webp" data-kind="cut" data-w="736" data-h="1100"><span class="n"><span lang="tg">Мышкаи бесими Xiaomi</span><span lang="ru">Беспроводная мышь Xiaomi</span></span><span class="p">110 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#bag" data-img="images/bag-outside.webp" data-kind="cut" data-w="1025" data-h="1100"><span class="n"><span lang="tg">Сумка барои ноутбук</span><span lang="ru">Сумка для ноутбука</span></span><span class="p">120 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
-<li><a href="#cooler" data-img="images/cooler.webp" data-kind="cut" data-w="1100" data-h="682"><span class="n"><span lang="tg">Кулер барои ноутбук</span><span lang="ru">Кулер для ноутбука</span></span><span class="p">70 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li></ul></li>
-<li class="grp"><h3><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></h3><ul>
-<li><a href="#holder" data-img="images/holder.webp" data-kind="cut" data-w="784" data-h="1100"><span class="n"><span lang="tg">Держатели телефон ба гардан</span><span lang="ru">Держатель телефона на шею</span></span><span class="p"><span lang="tg">аз 65 сомонӣ</span><span lang="ru">от 65 сомони</span></span></a></li></ul></li>
-</ul></div>
-</section>
 
 <div class="catalog" id="catalog">
 <div class="chips" role="group" aria-label="Категории" data-label-tg="Бахшҳо" data-label-ru="Категории"><button type="button" data-cat="all" aria-pressed="true"><span lang="tg">Ҳама</span><span lang="ru">Все</span> <i>13</i></button><button type="button" data-cat="sound" aria-pressed="false"><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span> <i>3</i></button><button type="button" data-cat="power" aria-pressed="false"><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span> <i>4</i></button><button type="button" data-cat="laptop" aria-pressed="false"><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span> <i>5</i></button><button type="button" data-cat="phone" aria-pressed="false"><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span> <i>1</i></button></div>
@@ -429,18 +390,8 @@ each('a[href^="#"]', (a) => a.addEventListener('click', () => {
   if (document.querySelector(a.hash)?.closest('[hidden]')) setCat('all');
 }));
 
-/* ---------- Pictures that change: the numbered intro and the price list ---------- */
+/* ---------- Pictures that change: the numbered intro ---------- */
 const byId = (id) => document.getElementById(id);
-function fill(prefix, id) {
-  const card = byId(id);
-  const order = card.querySelector('a.tg');
-  const link = byId(`${prefix}-tg`);
-  byId(`${prefix}-price`).innerHTML = card.querySelector('.price').innerHTML;
-  byId(`${prefix}-name`).innerHTML = document.querySelector(`.list a[href="#${id}"] .n`).innerHTML;
-  link.dataset.tg = order.dataset.tg;
-  link.dataset.ru = order.dataset.ru;
-  tgText(link);
-}
 function swap(img, from, done) {
   const next = new Image();
   next.src = from.dataset.img;
@@ -463,34 +414,18 @@ pages.forEach((page) => page.addEventListener('click', () => {
   pages.forEach((p) => p.setAttribute('aria-pressed', String(p === page)));
   swap(nowImg, page, () => {
     if (page.getAttribute('aria-pressed') !== 'true') return false;
-    fill('now', page.dataset.id);
-    byId('now-lead').innerHTML = byId(page.dataset.id).querySelector('.lead').innerHTML;
+    const card = byId(page.dataset.id);
+    const { nameTg, nameRu, labelTg, labelRu } = page.dataset;
+    byId('now-name').innerHTML = nameTg === nameRu ? nameRu : `<span lang="tg">${nameTg}</span><span lang="ru">${nameRu}</span>`;
+    byId('now-lead').innerHTML = card.querySelector('.lead').innerHTML;
+    byId('now-price').innerHTML = card.querySelector('.price').innerHTML;
+    Object.assign(byId('now-tg').dataset, { tg: labelTg, ru: labelRu });
+    tgText(byId('now-tg'));
     nowImg.dataset.tg = page.dataset.labelTg;
     nowImg.dataset.ru = page.dataset.labelRu;
     nowImg.alt = nowImg.dataset[root.dataset.lang];
   });
 }));
-
-/* Price list: the row under the pointer shows its picture */
-const stageImg = byId('stage-img');
-const links = [...document.querySelectorAll('.list a')];
-let current = links.find((a) => a.dataset.img === stageImg.getAttribute('src'));
-current.classList.add('on');
-function show(link) {
-  if (link === current) return;
-  current.classList.remove('on');
-  link.classList.add('on');
-  current = link;
-  swap(stageImg, link, () => {
-    if (current !== link) return false;
-    stageImg.parentElement.className = `pic ${link.dataset.kind}`;
-    fill('stage', link.hash.slice(1));
-  });
-}
-links.forEach((link) => {
-  link.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(link); });
-  link.addEventListener('focus', () => show(link));
-});
 
 /* Phone: the button at the bottom shows only while no other buy button is on screen,
    and it asks for the product in the middle of the screen. */
