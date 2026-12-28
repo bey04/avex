@@ -1,0 +1,494 @@
+<!doctype html>
+<!--
+  AVEX LANDING: SETUP
+  1. Telegram buttons open a chat with the shop's number: t.me/+992926107200
+     To use a username instead, replace every "t.me/+992926107200" with "t.me/USERNAME".
+  2. Upload this file together with the folders images/ and fonts/.
+-->
+<html lang="tg" data-lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avex: аксессуар барои телефон ва ноутбук, Хуҷанд</title>
+<meta name="description" content="Пауэрбанк, гӯшмонак, хаб, мышка ва сумка барои ноутбук. Нарх ва хусусиятҳо. Хуҷанд, доставка ҳаст.">
+<meta name="theme-color" content="#ede4d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23170c37'/%3E%3Cpath d='M18 5l-8 13h6l-2 9 8-13h-6z' fill='%23fca700'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/buds6.webp" as="image">
+<style>
+@font-face{font-family:Geologica;font-weight:300 900;font-display:swap;src:url(fonts/geologica-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Geologica;font-weight:300 900;font-display:swap;src:url(fonts/geologica-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:300 900;font-display:swap;src:url(fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Colour: warm sand, night-violet ink, one amber accent. Amber marks "order" (and the catalogue key beside the phone). */
+:root{
+  --canvas:#fcf9f4;--panel:#fffdf9;--surface:#e6dcc4;--ink:#170c37;--muted:#5a5069;--on-sand:#453b57;--line:#e9e1d3;--line-strong:#b5a88c;
+  --accent:#fca700;--accent-hover:#ee9700;--stock:#17693a;
+  --sand:linear-gradient(180deg,#d0c5a6,#ece4d0);--sand-up:linear-gradient(0deg,#d0c5a6,#efe8d8);--peach:linear-gradient(180deg,#f8e7c6,#fcf3e2);
+  --radius:4px;--gap:clamp(.9rem,1.6vw,1.5rem);--pad:max(clamp(1rem,4vw,4rem),calc((100vw - 1200px)/2));
+  --step-1:clamp(1.15rem,1.05rem + .45vw,1.4rem);
+  --step-2:clamp(1.45rem,1.2rem + 1.1vw,2.1rem);
+  --step-3:clamp(1.7rem,1.25rem + 2vw,2.9rem);
+  --step-4:clamp(2rem,1.35rem + 2.9vw,3.9rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%;scrollbar-color:var(--line-strong) var(--canvas)}
+body{font:400 1rem/1.5 Geologica,"Segoe UI",sans-serif;color:var(--ink);background:var(--canvas);overflow-x:clip}
+::selection{background:var(--accent);color:var(--ink)}
+html[data-lang=tg] [lang=ru]:not(html),html[data-lang=ru] [lang=tg]:not(html){display:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+ul{list-style:none;padding:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+p{text-wrap:pretty}
+.nb{white-space:nowrap}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-99rem;z-index:20;background:var(--ink);color:var(--canvas);padding:.7rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+
+.btn{white-space:normal;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.6rem 1.15rem;border-radius:var(--radius);border:1px solid transparent;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;transition:background-color .2s,border-color .2s}
+.btn.tg{background:var(--accent);color:var(--ink)}
+.btn.tg:hover{background:var(--accent-hover)}
+.btn.dark{background:var(--ink);color:var(--canvas)}.btn.dark:hover{background:#2c1d5c}
+.btn.sun{background:var(--accent)}.btn.sun:hover{background:var(--accent-hover)}
+.btn.line{border-color:var(--line-strong);background:transparent}
+.btn.line:hover{border-color:var(--ink)}
+
+/* Intro: one sand field under header and hero, with a fine paper grain */
+.intro{padding:0 var(--pad);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .29 0 0 0 0 .16 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(100deg,#ece3d0,#e2d8bd 55%,#d9ceac)}
+.top{display:flex;align-items:center;gap:clamp(.7rem,1.4vw,1.1rem);height:88px;border-bottom:1px solid rgb(23 12 55/.14)}
+.logo{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:700;font-size:1.4rem;letter-spacing:-.02em;text-decoration:none}
+.top nav{display:flex;gap:clamp(1rem,2vw,1.9rem);margin:0 auto;height:100%}
+.top nav a{display:flex;align-items:center;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px;transition:border-color .2s}
+.top nav a:hover{border-color:var(--ink)}
+.tel{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lang{display:flex;gap:2px}
+.lang button{font:600 .95rem/1 Geologica,sans-serif;min-width:44px;min-height:44px;border:0;border-radius:var(--radius);background:none;color:var(--on-sand);cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+
+.act{display:flex;flex-wrap:wrap;gap:.6rem}
+main{padding:0 var(--pad)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 7.5rem;grid-template-rows:auto auto 1fr;column-gap:clamp(1.2rem,3vw,2.8rem);padding:clamp(2rem,4.4vw,4rem) 0 clamp(2rem,3.6vw,3.2rem)}
+.hero>*{grid-column:1}
+h1{font-size:var(--step-4);font-weight:700;letter-spacing:-.03em;line-height:1.14}
+.now{margin-top:clamp(1.2rem,2.2vw,2rem);padding-left:clamp(3.4rem,6.4vw,6rem);position:relative}
+.now::before{content:"";position:absolute;left:0;top:.8em;width:clamp(2.4rem,5vw,4.6rem);height:1px;background:var(--line-strong)}
+.what{display:grid;gap:.2rem;min-height:6.1rem;align-content:start;color:var(--on-sand)}
+.what strong{font-size:1.2rem;line-height:1.3;color:var(--ink)}
+.what b{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}
+.now .btn{margin-top:.9rem;min-width:15rem}
+.facts{align-self:end;display:flex;flex-wrap:wrap;gap:.8rem clamp(1rem,2.2vw,2.2rem);margin-top:2rem;font-size:.95rem;line-height:1.35;color:var(--on-sand)}
+.facts>div{display:flex;align-items:center;gap:.8rem}.facts p{white-space:nowrap}
+.facts b{font-size:1.45rem;font-weight:700;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.thumbs{display:flex}
+.thumbs span{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fcf6e8;box-shadow:0 0 0 2px #e6dcc6;display:grid;padding:7px}
+.thumbs span+span{margin-left:-12px}
+.thumbs img{width:100%;height:100%;min-height:0;object-fit:contain}
+.arch{grid-column:2;grid-row:1/4;position:relative;align-self:end;justify-self:center;width:min(100%,25rem);height:clamp(27rem,39vw,33.5rem)}
+.arch::before{content:"";position:absolute;inset:0 0 7%;border-radius:99rem 99rem 0 0;background:linear-gradient(180deg,#b9af9e,#cfc5ac 55%,rgb(224 215 188/0))}
+.arch img{position:absolute;inset:16% 7% 0;width:86%;height:84%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 16px rgb(62 47 18/.28))}
+img.in{animation:show .6s cubic-bezier(.16,1,.3,1)}
+@keyframes show{from{opacity:0;filter:blur(10px);transform:translateY(22px) scale(.96)}}
+.play{grid-column:3;grid-row:1;justify-self:end;display:grid;justify-items:center;gap:.8rem;width:7.5rem;text-align:center;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.3;align-self:start}
+.play i{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--canvas);box-shadow:0 0 0 6px #e0d6bb,0 0 0 8px #fcf6e8;margin-top:8px;transition:background-color .2s}
+.play:hover i{background:#2c1d5c}
+.play .icon{width:30px;height:30px;fill:currentColor}
+.pager{grid-column:3;grid-row:2/4;align-self:end;justify-self:end;display:grid;border-right:1px solid var(--line-strong)}
+.pager button{position:relative;min-width:56px;min-height:48px;border:0;background:none;color:var(--on-sand);font:500 1.05rem/1 Geologica,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.pager button::after{content:"";position:absolute;right:-2px;top:8px;bottom:8px;width:3px;background:var(--ink);scale:1 0;transition:scale .35s cubic-bezier(.16,1,.3,1)}
+.pager button:hover{color:var(--ink)}
+.pager button[aria-pressed=true]{color:var(--ink);font-weight:700;font-size:1.25rem}
+.pager button[aria-pressed=true]::after{scale:1 1}
+
+/* Categories */
+.cats{padding:clamp(3rem,6.5vw,6rem) 0 clamp(2.6rem,5vw,4.6rem)}
+.cats header,.band>header{text-align:center;margin:0 auto clamp(1.6rem,3.2vw,2.8rem);max-width:46rem}
+.cats h2,.band h2,.sheet h2,.end h2{font-size:var(--step-3);font-weight:700}
+.cats header p{margin-top:.7rem;color:var(--muted)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.cat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(1.5rem,2.6vw,2.3rem) 1rem;border-radius:var(--radius);background:var(--sand);text-decoration:none;transition:translate .35s cubic-bezier(.16,1,.3,1)}
+.cat:nth-child(even){background:var(--peach)}.cat:nth-child(3){background:var(--sand-up)}
+.cat:hover{translate:0 -4px}.cat:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.cat strong{font-size:var(--step-1);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.cat .icon{width:52px;height:52px;stroke-width:1.3;margin:1.3rem 0}
+.cat .m{color:var(--on-sand);font-size:.98rem;text-wrap:balance;margin-bottom:.8rem}
+.cat .from{margin-top:auto;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Price list with its picture */
+.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:clamp(3rem,6.5vw,6rem);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);scroll-margin-top:0}
+.sheet{padding:clamp(1.4rem,3.4vw,3rem)}
+.grp h3{font-size:1rem;font-weight:700;letter-spacing:0;margin:1.5rem 0 .2rem}
+.list a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);text-decoration:none;transition:border-color .2s}
+.list .p{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.list a:hover,.list a.on{border-color:var(--ink)}
+.list a.on .n{font-weight:600}.list a.on .p{color:var(--ink)}
+.stage{position:sticky;top:0;align-self:start;height:min(100svh,100%);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.stage .pic{height:100%}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;border-right:1px solid var(--line);background:var(--panel)}
+.cap p{display:grid}.cap strong{font-size:1.15rem;line-height:1.25}.cap span{font-variant-numeric:tabular-nums}
+
+/* Picture tiles. Multiply is only for photos shot on white; cut-outs keep their true colour. */
+.pic{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);background:var(--sand);overflow:hidden;min-height:0}
+.pic img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pic.cut{padding:clamp(1.1rem,2.4vw,2.2rem)}
+.pic.flush{padding:clamp(1.1rem,2.4vw,2.2rem) clamp(1.1rem,2.4vw,2.2rem) 0}
+.pic.flush img{object-position:bottom;transform-origin:bottom}
+.pic.cover img{object-fit:cover}
+img[src*=lenovo],img[src*=bag-inside]{mix-blend-mode:multiply}.pair .pic+.pic{background:#fbf8f1}
+
+.band{padding:clamp(2.8rem,5.5vw,5rem) 0}
+.count{margin-top:.5rem;color:var(--muted);font-size:1.05rem}
+.about{margin:.5rem auto 0;max-width:58ch;color:var(--muted)}
+
+/* Category buttons stay in reach while the catalogue scrolls */
+.chips{position:sticky;top:0;z-index:8;display:flex;gap:.5rem;justify-content:safe center;margin:0 calc(-1*var(--pad));padding:.6rem var(--pad);background:var(--canvas);border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:.4rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);font:500 1rem/1.2 Geologica,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button:focus-visible{outline-offset:-4px}
+.chips i{margin-left:.25rem;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.chips button[aria-pressed=true] i{color:inherit}
+/* Bento: six columns, card size set per product */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.r2{grid-row:span 2}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);transition:border-color .2s}
+#buds6 .pic,#webcam .pic,#pb22 .pic,#pb67 .pic,#cooler .pic{background:var(--peach)}#lenovo .pic{background:linear-gradient(180deg,#f6f0e2,#fcf8ef)}
+.card{display:flex;flex-direction:column;scroll-margin-top:14px}
+.card:hover{border-color:var(--line-strong)}
+.card .pic{height:clamp(220px,24vw,330px);flex:none}
+.r2 .pic{flex:1 0 clamp(260px,30vw,420px)}
+.card.side{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.card.side .pic{height:100%}
+.c6.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c6.side .pic{contain:size;height:auto;min-height:clamp(420px,38vw,540px)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+/* wide cards: the picture takes the spare height, not an empty text area */
+.c4>.pic,.c4>.pair{flex:1 0 auto}.c4>.pair .pic{height:100%;min-height:clamp(220px,24vw,330px)}.c4>.body{flex:none}
+.pair .pic+.pic{border-left:1px solid var(--line)}
+.body{display:flex;flex-direction:column;flex:1;padding:clamp(1.1rem,1.8vw,1.6rem)}
+.body h3{font-size:var(--step-1);font-weight:700}
+.r2 h3,.c4 h3,.c6 h3{font-size:var(--step-2)}
+.lead{margin-top:.4rem;color:var(--muted);max-width:44ch}
+.buyline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .9rem;margin:.9rem 0 .2rem}
+.price{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price.todo{font-size:1.05rem;font-weight:600;letter-spacing:0}
+.stock{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .65rem .25rem .5rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.88rem;font-weight:500;color:var(--muted)}
+.stock .icon{width:16px;height:16px}
+.stock.yes{color:var(--stock)}
+dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.8rem;padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+dt{color:var(--muted);overflow-wrap:break-word;min-width:0}
+dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;min-width:0}
+details{margin-top:.1rem}
+summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:44px;font-size:.95rem;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{text-decoration:underline;text-underline-offset:.2em}
+summary .icon{transition:transform .2s}
+details[open] summary .icon{transform:rotate(180deg)}
+.body .act{margin-top:auto;padding-top:1.1rem;flex-wrap:nowrap}
+.body .btn.tg{flex:1 1 auto}
+.c4 .btn.tg,.c6 .btn.tg,.r2 .btn.tg{flex:0 1 20rem}
+.btn.sq{flex:none;width:48px;padding:0}
+.wide-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(1.2rem,2.4vw,2.2rem);align-content:start}
+.wide-body>div{display:flex;flex-direction:column}
+@media(hover:hover){.card:hover .pic img{transform:scale(1.03)}}
+
+/* Power banks keep one shared scale: --mm is the size of one real millimetre */
+.banks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);--mm:clamp(1.2px,.112vw,1.5px)}
+.banks .pic{height:calc(242*var(--mm));display:flex;align-items:flex-end;justify-content:center;gap:.6rem;padding:0 .6rem;border-bottom:1px solid var(--line)}
+.banks .pic img{height:calc(var(--full)*var(--mm));width:auto;max-width:none;transform-origin:bottom}
+.dim{height:calc(var(--body)*var(--mm));border:solid var(--ink);border-width:1px 0;width:11px;position:relative;flex:none;margin-right:3.4rem}
+.dim::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--ink)}
+.dim b{color:var(--ink);position:absolute;left:17px;top:50%;translate:0 -50%;white-space:nowrap;font-size:.88rem;font-weight:500;font-variant-numeric:tabular-nums}
+.banks h3 .w{display:block;font-size:var(--step-3);font-weight:700;letter-spacing:-.035em}
+
+.end{margin-top:clamp(1rem,3vw,2rem);background:linear-gradient(100deg,#ece3d0,#e2d8bd 55%,#d9ceac);padding:clamp(2.8rem,6vw,5rem) var(--pad) 2.4rem}
+.big{display:inline-block;margin:.9rem 0 1.4rem;font-size:clamp(1.75rem,1rem + 4.4vw,4.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.1;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big:hover{text-decoration:underline;text-decoration-thickness:.05em}
+.fine{margin-top:2.6rem;max-width:54ch;font-size:.9rem;color:var(--on-sand)}
+
+.bar{display:none}
+@media(max-width:1080px){
+  .c2,.c3{grid-column:span 3}.c4,.c6{grid-column:span 6}
+  .top nav{display:none}.lang{margin-left:auto}
+  .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r2{grid-column:span 6;grid-row:auto}
+  .r2 .pic{flex:none;height:clamp(260px,40vw,420px)}
+  .card.side.c3{display:flex}.card.side.c3 .pic{height:clamp(220px,30vw,330px)}
+  .c4>.pic{height:clamp(260px,46vw,480px)}
+  .banks{grid-template-columns:repeat(2,minmax(0,1fr));--mm:1.35px}
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr) 5.4rem;grid-template-rows:none;column-gap:.8rem;padding-top:1.5rem}
+  h1,.now,.facts{grid-column:1/-1;grid-row:auto}
+  h1{grid-row:1}.now{grid-row:4;margin-top:1.4rem}.facts{grid-row:5}
+  .arch{grid-column:1/-1;grid-row:2/4;width:min(62vw,21rem);height:clamp(17rem,74vw,27rem);margin-top:1.2rem}
+  .play{grid-column:2;grid-row:2;width:5.4rem;font-size:.85rem;margin-top:1.4rem;z-index:1}.play i{width:54px;height:54px}.play .icon{width:22px;height:22px}
+  .pager{grid-column:2;grid-row:3;z-index:1}.pager button{min-width:48px;min-height:44px}
+  .prices{display:block}.stage{display:none}.list a.on:not(:hover){border-color:var(--line)}.list a.on .n{font-weight:400}.list a.on .p{color:var(--muted)}
+  .c6.side{display:flex}.c6.side .pic{height:clamp(240px,56vw,400px);min-height:0}
+}
+@media(max-width:640px){
+  .top{height:64px;gap:.5rem}.chips{justify-content:flex-start}html{scroll-padding-top:66px}.card{scroll-margin-top:10px}
+  .top .tel{display:none}
+  .bento,.banks{grid-template-columns:minmax(0,1fr)}
+  .bento>*{grid-column:auto!important}
+  .card .pic,.card.side.c3 .pic,.r2 .pic{height:min(62vw,250px)}
+  .r2 .pic{height:min(78vw,320px)}
+  .four{gap:.7rem}.cat{padding:1.2rem .7rem}.cat strong{font-size:1.08rem}.cat .icon{width:42px;height:42px;margin:.9rem 0}.cat .m{font-size:.9rem}
+  .arch{justify-self:start;width:min(100% - 6rem,21rem)}.sheet{padding:1.3rem 1.1rem}
+  .now{padding-left:2.6rem}.now::before{width:1.8rem}.now .btn{min-width:0;width:100%}
+  .facts{gap:.6rem 1rem;font-size:.86rem;justify-content:space-between}.facts>div{gap:.6rem}.facts b{font-size:1.1rem}.thumbs{display:none}
+  .banks .pic{height:calc(242*var(--mm))}.banks{--mm:1.12px}
+  .wide-body{display:flex}.wide-body>div{display:contents}.wide-body .act{order:1}
+  .c4>.pair .pic{height:min(46vw,190px);min-height:0}.c4>.pair .pic.cut{padding:.7rem}
+  .c4 .btn.tg,.c6 .btn.tg,.r2 .btn.tg{flex:1 1 auto}
+  /* thumb bar */
+  .bar{position:fixed;inset:auto 0 0;z-index:12;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:.6rem;padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom));background:var(--canvas);border-top:1px solid var(--line)}
+  .bar .btn{padding:.6rem .5rem}
+  .end{padding-bottom:calc(6.4rem + env(safe-area-inset-bottom))}
+}
+@media(max-width:389px){.btn{font-size:.94rem;gap:.45rem;padding-inline:.7rem}.bar{grid-template-columns:1fr 1fr}.btn span{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.card:hover .pic img{transform:none}}
+</style>
+<script>try{if(localStorage.getItem('avex-lang')==='ru'){document.documentElement.lang='ru';document.documentElement.dataset.lang='ru'}}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.4M21 4l-3 16-9-6.6M21 4 9 13.4V20l3.4-4"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-buds" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.500" height="6.500" rx="1.600"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="1.600"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><rect x="2.500" y="6.500" width="16.500" height="11" rx="2"/><path d="M21.500 10.500v3M11.800 8.800 8.600 12.400h4.200l-3.200 3.400"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="10.500" rx="1.600"/><path d="M2.500 19h19"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.800" width="10" height="18.400" rx="2.200"/><path d="M11 18.200h2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.500 5.800v12.400L18.500 12z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="3.600"/></symbol>
+</svg>
+<a class="skip" href="#list"><span lang="tg">Ба рӯйхати молҳо</span><span lang="ru">К списку товаров</span></a>
+<div class="intro" id="top">
+<header class="top">
+<a class="logo" href="#top" aria-label="Avex"><svg viewBox="0 0 48 34" width="40" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 27H2M6 27V5a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v3"/><rect x="31" y="12" width="14" height="20" rx="3"/><path d="M39 17l-3 5h4l-3 5" stroke="var(--accent)" stroke-width="2.2"/></svg><span>Avex</span></a>
+<nav aria-label="Avex"><a href="#sound"><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span></a><a href="#power"><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span></a><a href="#laptop"><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></a><a href="#phone"><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></a></nav>
+<div class="lang" role="group" aria-label="Забон / Язык"><button type="button" data-set="tg" aria-pressed="true">Тоҷ</button><button type="button" data-set="ru" aria-pressed="false">Рус</button></div>
+<a class="btn dark tel" href="tel:+992926107200">92 610 72 00</a>
+<a class="btn sun sq" href="#list" aria-label="Нархнома" data-label-tg="Нархнома" data-label-ru="Все цены"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></a>
+</header>
+<section class="hero">
+<h1><span lang="tg">Аксессуар барои телефон ва ноутбук</span><span lang="ru">Аксессуары для телефона и ноутбука</span></h1>
+<div class="now" aria-live="polite">
+<p class="what"><strong id="now-name">Redmi Buds 6</strong><span id="now-lead"><span lang="tg">Ду динамик дар ҳар гӯшмонак.</span><span lang="ru">Два динамика в каждом наушнике.</span></span><b id="now-price">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></b></p>
+<a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20Redmi%20Buds%206.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Redmi Buds 6" data-ru="Redmi Buds 6" id="now-tg"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a>
+</div>
+<div class="facts"><div><div class="thumbs" aria-hidden="true"><span class="flush"><img src="images/buds8.webp" width="747" height="799" alt=""></span><span class="cut"><img src="images/pb33.webp" width="423" height="1100" alt=""></span><span class="cut"><img src="images/mouse.webp" width="736" height="1100" alt=""></span><span class="cut"><img src="images/bag-outside.webp" width="1025" height="1100" alt=""></span></div><p><span lang="tg">13 мол<br>дар каталог</span><span lang="ru">13 товаров<br>в каталоге</span></p></div><div><b>9:00–21:00</b><p><span lang="tg">Хуҷанд,<br>доставка ҳаст</span><span lang="ru">Худжанд,<br>есть доставка</span></p></div></div>
+<div class="arch"><img id="now-img" src="images/buds6.webp" width="775" height="937" alt="Redmi Buds 6" data-tg="Redmi Buds 6" data-ru="Redmi Buds 6" fetchpriority="high"></div>
+<a class="play" href="https://www.instagram.com/avex.tj/" target="_blank" rel="noopener"><i><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></i><span><span lang="tg">Видео дар Instagram</span><span lang="ru">Видео в Instagram</span></span></a>
+<div class="pager" role="group" aria-label="Молҳо" data-label-tg="Молҳо" data-label-ru="Товары">
+<button type="button" data-id="buds6" data-img="images/buds6.webp" data-w="775" data-h="937" aria-pressed="true" aria-label="Redmi Buds 6" data-label-tg="Redmi Buds 6" data-label-ru="Redmi Buds 6">01</button>
+<button type="button" data-id="pb67" data-img="images/pb67.webp" data-w="360" data-h="1077" aria-pressed="false" aria-label="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-label-tg="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-label-ru="Повербанк Xiaomi 20 000 мАч, 67 Вт">02</button>
+<button type="button" data-id="mouse" data-img="images/mouse.webp" data-w="736" data-h="1100" aria-pressed="false" aria-label="Мышкаи бесими Xiaomi" data-label-tg="Мышкаи бесими Xiaomi" data-label-ru="Беспроводная мышь Xiaomi">03</button>
+<button type="button" data-id="holder" data-img="images/holder.webp" data-w="784" data-h="1100" aria-pressed="false" aria-label="Держатели телефон ба гардан" data-label-tg="Держатели телефон ба гардан" data-label-ru="Держатель телефона на шею">04</button>
+</div>
+</section>
+</div>
+
+<main>
+<section class="cats"><header><h2><span lang="tg">Категорияҳо</span><span lang="ru">Категории</span></h2><p><span lang="tg">Аз гӯшмонак то кулери ноутбук.</span><span lang="ru">От наушников до кулера для ноутбука.</span></p></header>
+<div class="four">
+<a class="cat" href="#sound"><strong><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span></strong><svg class="icon" aria-hidden="true"><use href="#i-buds"/></svg><span class="m"><span lang="tg">Redmi ва Lenovo</span><span lang="ru">Redmi и Lenovo</span></span><span class="from"><span lang="tg">аз 115 сомонӣ</span><span lang="ru">от 115 сомони</span></span></a>
+<a class="cat" href="#power"><strong><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span></strong><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span class="m"><span lang="tg">Аз 22,5 то 67 Вт</span><span lang="ru">От 22,5 до 67 Вт</span></span><span class="from"><span lang="tg">аз 205 сомонӣ</span><span lang="ru">от 205 сомони</span></span></a>
+<a class="cat" href="#laptop"><strong><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></strong><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span class="m"><span lang="tg">Хаб, камера, мышка, сумка, кулер</span><span lang="ru">Хаб, камера, мышь, сумка, кулер</span></span><span class="from"><span lang="tg">аз 70 сомонӣ</span><span lang="ru">от 70 сомони</span></span></a>
+<a class="cat" href="#phone"><strong><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></strong><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="m"><span lang="tg">Держатели гардан</span><span lang="ru">Держатель на шею</span></span><span class="from"><span lang="tg">аз 65 сомонӣ</span><span lang="ru">от 65 сомони</span></span></a>
+</div></section>
+
+<section class="prices" id="list">
+<aside class="stage">
+<div class="pic flush"><img id="stage-img" src="images/buds8.webp" width="747" height="799" alt="" loading="lazy"></div>
+<div class="cap"><p><strong id="stage-name">Redmi Buds 8</strong><span id="stage-price">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></p><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20Redmi%20Buds%208.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Redmi Buds 8" data-ru="Redmi Buds 8" id="stage-tg"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш</span><span lang="ru">Заказать</span></span></a></div>
+</aside>
+<div class="sheet"><h2><span lang="tg">Нархнома</span><span lang="ru">Все цены</span></h2>
+<ul class="list">
+<li class="grp"><h3><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span></h3><ul>
+<li><a href="#buds8" data-img="images/buds8.webp" data-kind="flush" data-w="747" data-h="799"><span class="n">Redmi Buds 8</span><span class="p">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#buds6" data-img="images/buds6.webp" data-kind="cut" data-w="775" data-h="937"><span class="n">Redmi Buds 6</span><span class="p">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#lenovo" data-img="images/lenovo-ea269.webp" data-kind="cut" data-w="485" data-h="674"><span class="n">Lenovo EA269</span><span class="p">115 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li></ul></li>
+<li class="grp"><h3><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span></h3><ul>
+<li><a href="#pb10" data-img="images/pb10.webp" data-kind="cut" data-w="448" data-h="1100"><span class="n">Xiaomi 10 000 мАч, 22,5 Вт</span><span class="p">205 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#pb22" data-img="images/pb22.webp" data-kind="cut" data-w="423" data-h="1100"><span class="n">Xiaomi 20 000 мАч, 22,5 Вт</span><span class="p">235 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#pb33" data-img="images/pb33.webp" data-kind="cut" data-w="423" data-h="1100"><span class="n">Xiaomi 20 000 мАч, 33 Вт</span><span class="p">305 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#pb67" data-img="images/pb67.webp" data-kind="cut" data-w="360" data-h="1077"><span class="n">Xiaomi 20 000 мАч, 67 Вт</span><span class="p">340 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li></ul></li>
+<li class="grp"><h3><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></h3><ul>
+<li><a href="#hub" data-img="images/hub.webp" data-kind="cover" data-w="1100" data-h="707"><span class="n"><span lang="tg">Хаби Type-C, 6 дар 1</span><span lang="ru">Хаб Type-C, 6 в 1</span></span><span class="p">70 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#webcam" data-img="images/webcam.webp" data-kind="cover" data-w="790" data-h="560"><span class="n"><span lang="tg">Веб-камераи UGREEN CM925</span><span lang="ru">Веб-камера UGREEN CM925</span></span><span class="p">175 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#mouse" data-img="images/mouse.webp" data-kind="cut" data-w="736" data-h="1100"><span class="n"><span lang="tg">Мышкаи бесими Xiaomi</span><span lang="ru">Беспроводная мышь Xiaomi</span></span><span class="p">110 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#bag" data-img="images/bag-outside.webp" data-kind="cut" data-w="1025" data-h="1100"><span class="n"><span lang="tg">Сумка барои ноутбук</span><span lang="ru">Сумка для ноутбука</span></span><span class="p">120 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li>
+<li><a href="#cooler" data-img="images/cooler.webp" data-kind="cut" data-w="1100" data-h="682"><span class="n"><span lang="tg">Кулер барои ноутбук</span><span lang="ru">Кулер для ноутбука</span></span><span class="p">70 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></span></a></li></ul></li>
+<li class="grp"><h3><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></h3><ul>
+<li><a href="#holder" data-img="images/holder.webp" data-kind="cut" data-w="784" data-h="1100"><span class="n"><span lang="tg">Держатели телефон ба гардан</span><span lang="ru">Держатель телефона на шею</span></span><span class="p"><span lang="tg">аз 65 сомонӣ</span><span lang="ru">от 65 сомони</span></span></a></li></ul></li>
+</ul></div>
+</section>
+
+<div class="catalog" id="catalog">
+<div class="chips" role="group" aria-label="Бахшҳо" data-label-tg="Бахшҳо" data-label-ru="Категории"><button type="button" data-cat="all" aria-pressed="true"><span lang="tg">Ҳама</span><span lang="ru">Все</span> <i>13</i></button><button type="button" data-cat="sound" aria-pressed="false"><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span> <i>3</i></button><button type="button" data-cat="power" aria-pressed="false"><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span> <i>4</i></button><button type="button" data-cat="laptop" aria-pressed="false"><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span> <i>5</i></button><button type="button" data-cat="phone" aria-pressed="false"><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span> <i>1</i></button></div>
+<section class="band" id="sound"><header><h2><span lang="tg">Гӯшмонакҳо</span><span lang="ru">Наушники</span></h2><p class="count"><span lang="tg">3 мол</span><span lang="ru">3 товара</span></p></header>
+<div class="bento">
+<article class="card c6 side" id="buds8"><figure class="pic flush"><img src="images/buds8.webp" width="747" height="799" alt="Redmi Buds 8" loading="lazy"></figure><div class="body"><h3>Redmi Buds 8</h3><p class="lead"><span lang="tg">Садои кӯчаро то 50 дБ паст мекунад.</span><span lang="ru">Глушит шум улицы до 50 дБ.</span></p><div class="buyline"><p class="price">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt>Динамик</dt><dd>11 мм</dd></div><div><dt><span lang="tg">Як заряд</span><span lang="ru">Один заряд</span></dt><dd><span lang="tg">то 11 соат</span><span lang="ru">до 11 часов</span></dd></div><div><dt><span lang="tg">Бо қуттича</span><span lang="ru">С кейсом</span></dt><dd><span lang="tg">то 44 соат</span><span lang="ru">до 44 часов</span></dd></div><div><dt><span lang="tg">Бо хомӯшкунии садо</span><span lang="ru">С шумодавом</span></dt><dd><span lang="tg">6,5 соат, бо қуттича 28 соат</span><span lang="ru">6,5 часа, с кейсом 28 часов</span></dd></div><div><dt><span lang="tg">Пайвастшавӣ</span><span lang="ru">Подключение</span></dt><dd>Bluetooth 5.4</dd></div><div><dt><span lang="tg">Муҳофизат</span><span lang="ru">Защита</span></dt><dd><span lang="tg">IP54, аз чанг ва об</span><span lang="ru">IP54, от пыли и брызг</span></dd></div><div><dt><span lang="tg">Вазн</span><span lang="ru">Вес</span></dt><dd><span lang="tg">5 г ҳар гӯшмонак</span><span lang="ru">5 г каждый наушник</span></dd></div><div><dt><span lang="tg">Ранг</span><span lang="ru">Цвет</span></dt><dd><span lang="tg">сиёҳ</span><span lang="ru">чёрный</span></dd></div></dl><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20Redmi%20Buds%208.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Redmi Buds 8" data-ru="Redmi Buds 8"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Redmi Buds 8" data-label-tg="Занг задан: Redmi Buds 8" data-label-ru="Позвонить: Redmi Buds 8"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card c3" id="buds6"><figure class="pic cut"><img src="images/buds6.webp" width="775" height="937" alt="Redmi Buds 6" loading="lazy"></figure><div class="body"><h3>Redmi Buds 6</h3><p class="lead"><span lang="tg">Ду динамик дар ҳар гӯшмонак.</span><span lang="ru">Два динамика в каждом наушнике.</span></p><div class="buyline"><p class="price">275 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Динамикҳо</span><span lang="ru">Динамики</span></dt><dd><span lang="tg">12,4 мм ва 5,5 мм</span><span lang="ru">12,4 мм и 5,5 мм</span></dd></div><div><dt><span lang="tg">Хомӯшкунии садо</span><span lang="ru">Шумодав</span></dt><dd><span lang="tg">то 49 дБ</span><span lang="ru">до 49 дБ</span></dd></div><div><dt><span lang="tg">Бо қуттича</span><span lang="ru">С кейсом</span></dt><dd><span lang="tg">то 42 соат</span><span lang="ru">до 42 часов</span></dd></div><div><dt><span lang="tg">Пайвастшавӣ</span><span lang="ru">Подключение</span></dt><dd>Bluetooth 5.4</dd></div></dl><details><summary><span><span lang="tg">Боз хусусиятҳо</span><span lang="ru">Ещё характеристики</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><dl><div><dt><span lang="tg">Идоракунӣ</span><span lang="ru">Управление</span></dt><dd><span lang="tg">сенсорӣ</span><span lang="ru">сенсорное</span></dd></div><div><dt><span lang="tg">Вазн</span><span lang="ru">Вес</span></dt><dd><span lang="tg">5 г ҳар гӯшмонак</span><span lang="ru">5 г каждый наушник</span></dd></div><div><dt><span lang="tg">Ранг</span><span lang="ru">Цвет</span></dt><dd><span lang="tg">сафед (ранги сурат таҳрир шудааст)</span><span lang="ru">белый (цвет на фото отредактирован)</span></dd></div></dl></details><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20Redmi%20Buds%206.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Redmi Buds 6" data-ru="Redmi Buds 6"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Redmi Buds 6" data-label-tg="Занг задан: Redmi Buds 6" data-label-ru="Позвонить: Redmi Buds 6"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card c3" id="lenovo"><figure class="pic cut"><img src="images/lenovo-ea269.webp" width="485" height="674" alt="Lenovo EA269" loading="lazy"></figure><div class="body"><h3>Lenovo EA269</h3><p class="lead"><span lang="tg">Барои мусиқӣ, занг ва роҳ.</span><span lang="ru">Для музыки, звонков и дороги.</span></p><div class="buyline"><p class="price">115 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt>Динамик</dt><dd>14 мм</dd></div><div><dt><span lang="tg">Бо қуттича</span><span lang="ru">С кейсом</span></dt><dd><span lang="tg">то 24 соат</span><span lang="ru">до 24 часов</span></dd></div><div><dt><span lang="tg">Пайвастшавӣ</span><span lang="ru">Подключение</span></dt><dd><span lang="tg">Bluetooth, то 10 метр</span><span lang="ru">Bluetooth, до 10 метров</span></dd></div><div><dt>Микрофон</dt><dd><span lang="tg">2, барои занг</span><span lang="ru">2, для звонков</span></dd></div></dl><details><summary><span><span lang="tg">Боз хусусиятҳо</span><span lang="ru">Ещё характеристики</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><dl><div><dt><span lang="tg">Муҳофизат</span><span lang="ru">Защита</span></dt><dd><span lang="tg">IPX4, аз арақ ва борон</span><span lang="ru">IPX4, от пота и дождя</span></dd></div><div><dt><span lang="tg">Идоракунӣ</span><span lang="ru">Управление</span></dt><dd><span lang="tg">сенсорӣ</span><span lang="ru">сенсорное</span></dd></div><div><dt><span lang="tg">Ранг</span><span lang="ru">Цвет</span></dt><dd><span lang="tg">сафед, дарунаш осмонранг</span><span lang="ru">белый, внутри голубой</span></dd></div></dl></details><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20Lenovo%20EA269.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Lenovo EA269" data-ru="Lenovo EA269"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Lenovo EA269" data-label-tg="Занг задан: Lenovo EA269" data-label-ru="Позвонить: Lenovo EA269"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+</div></section>
+
+<section class="band" id="power"><header><h2><span lang="tg">Пауэрбанкҳо</span><span lang="ru">Повербанки</span></h2><p class="count"><span lang="tg">4 мол</span><span lang="ru">4 товара</span></p><p class="about"><span lang="tg">Дар ин қатор андозаҳо нисбат ба ҳамдигар дурустанд. Кабел дар худи пауэрбанк аст. Ҳар қадар ватт бештар бошад, телефон ҳамон қадар тезтар пур мешавад, агар зарядкаи тезро дастгирӣ кунад.</span><span lang="ru">В этом ряду размеры показаны верно относительно друг друга. Кабель встроен. Чем больше ватт, тем быстрее зарядка, если телефон её поддерживает.</span></p></header>
+<div class="banks">
+<article class="card" id="pb10"><figure class="pic" style="--full:163.3;--body:105.2"><img src="images/pb10.webp" width="448" height="1100" alt="Пауэрбанк Xiaomi 10 000 мАч, 22,5 Вт" data-tg="Пауэрбанк Xiaomi 10 000 мАч, 22,5 Вт" data-ru="Повербанк Xiaomi 10 000 мАч, 22,5 Вт" loading="lazy"><span class="dim" aria-hidden="true"><b>105,2 мм</b></span></figure><div class="body"><h3><span class="w">22,5 Вт</span>Xiaomi <span class="nb">10 000 мАч</span></h3><p class="lead"><span lang="tg">Ба кисса меғунҷад.</span><span lang="ru">Помещается в карман.</span></p><div class="buyline"><p class="price">205 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Ғунҷоиши воқеӣ, 5 В</span><span lang="ru">Отдача при 5 В</span></dt><dd>5 500 мАч</dd></div><div><dt><span lang="tg">Портҳо</span><span lang="ru">Порты</span></dt><dd><span lang="tg">кабели <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span><span lang="ru">кабель <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span></dd></div><div><dt><span lang="tg">Андоза</span><span lang="ru">Размер</span></dt><dd>105,2 × 65,2 × 26,9 мм</dd></div></dl><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%9F%D0%B0%D1%83%D1%8D%D1%80%D0%B1%D0%B0%D0%BD%D0%BA%20Xiaomi%2010%20000%20%D0%BC%D0%90%D1%87%2C%2022%2C5%20%D0%92%D1%82.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Пауэрбанк Xiaomi 10 000 мАч, 22,5 Вт" data-ru="Повербанк Xiaomi 10 000 мАч, 22,5 Вт"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Пауэрбанк Xiaomi 10 000 мАч, 22,5 Вт" data-label-tg="Занг задан: Пауэрбанк Xiaomi 10 000 мАч, 22,5 Вт" data-label-ru="Позвонить: Повербанк Xiaomi 10 000 мАч, 22,5 Вт"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card" id="pb22"><figure class="pic" style="--full:194.7;--body:128"><img src="images/pb22.webp" width="423" height="1100" alt="Пауэрбанк Xiaomi 20 000 мАч, 22,5 Вт" data-tg="Пауэрбанк Xiaomi 20 000 мАч, 22,5 Вт" data-ru="Повербанк Xiaomi 20 000 мАч, 22,5 Вт" loading="lazy"><span class="dim" aria-hidden="true"><b>128 мм</b></span></figure><div class="body"><h3><span class="w">22,5 Вт</span>Xiaomi <span class="nb">20 000 мАч</span></h3><p class="lead"><span lang="tg">Арзонтарин дар 20 000 мАч.</span><span lang="ru">Самый доступный на 20 000 мАч.</span></p><div class="buyline"><p class="price">235 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Ғунҷоиши воқеӣ, 5 В</span><span lang="ru">Отдача при 5 В</span></dt><dd>13 000 мАч</dd></div><div><dt><span lang="tg">Портҳо</span><span lang="ru">Порты</span></dt><dd><span lang="tg">кабели <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span><span lang="ru">кабель <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span></dd></div></dl><details><summary><span><span lang="tg">Боз хусусиятҳо</span><span lang="ru">Ещё характеристики</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><dl><div><dt><span lang="tg">Андоза</span><span lang="ru">Размер</span></dt><dd>128 × 73 × 32 мм</dd></div><div><dt><span lang="tg">Вазн</span><span lang="ru">Вес</span></dt><dd>342 г</dd></div></dl></details><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%9F%D0%B0%D1%83%D1%8D%D1%80%D0%B1%D0%B0%D0%BD%D0%BA%20Xiaomi%2020%20000%20%D0%BC%D0%90%D1%87%2C%2022%2C5%20%D0%92%D1%82.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Пауэрбанк Xiaomi 20 000 мАч, 22,5 Вт" data-ru="Повербанк Xiaomi 20 000 мАч, 22,5 Вт"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Пауэрбанк Xiaomi 20 000 мАч, 22,5 Вт" data-label-tg="Занг задан: Пауэрбанк Xiaomi 20 000 мАч, 22,5 Вт" data-label-ru="Позвонить: Повербанк Xiaomi 20 000 мАч, 22,5 Вт"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card" id="pb33"><figure class="pic" style="--full:185.5;--body:127"><img src="images/pb33.webp" width="423" height="1100" alt="Пауэрбанк Xiaomi 20 000 мАч, 33 Вт" data-tg="Пауэрбанк Xiaomi 20 000 мАч, 33 Вт" data-ru="Повербанк Xiaomi 20 000 мАч, 33 Вт" loading="lazy"><span class="dim" aria-hidden="true"><b>127 мм</b></span></figure><div class="body"><h3><span class="w">33 Вт</span>Xiaomi <span class="nb">20 000 мАч</span></h3><p class="lead"><span lang="tg">Тезтар, ду ранг дорад.</span><span lang="ru">Быстрее, есть два цвета.</span></p><div class="buyline"><p class="price">305 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Ғунҷоиши воқеӣ, 5 В</span><span lang="ru">Отдача при 5 В</span></dt><dd>12 000 мАч</dd></div><div><dt><span lang="tg">Портҳо</span><span lang="ru">Порты</span></dt><dd><span lang="tg">кабели <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span><span lang="ru">кабель <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span></dd></div><div><dt><span lang="tg">Андоза</span><span lang="ru">Размер</span></dt><dd>127 × 70,5 × 30,5 мм</dd></div></dl><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%9F%D0%B0%D1%83%D1%8D%D1%80%D0%B1%D0%B0%D0%BD%D0%BA%20Xiaomi%2020%20000%20%D0%BC%D0%90%D1%87%2C%2033%20%D0%92%D1%82.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Пауэрбанк Xiaomi 20 000 мАч, 33 Вт" data-ru="Повербанк Xiaomi 20 000 мАч, 33 Вт"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Пауэрбанк Xiaomi 20 000 мАч, 33 Вт" data-label-tg="Занг задан: Пауэрбанк Xiaomi 20 000 мАч, 33 Вт" data-label-ru="Позвонить: Повербанк Xiaomi 20 000 мАч, 33 Вт"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card" id="pb67"><figure class="pic" style="--full:226.7;--body:140"><img src="images/pb67.webp" width="360" height="1077" alt="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-tg="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-ru="Повербанк Xiaomi 20 000 мАч, 67 Вт" loading="lazy"><span class="dim" aria-hidden="true"><b>140 мм</b></span></figure><div class="body"><h3><span class="w">67 Вт</span>Xiaomi <span class="nb">20 000 мАч</span></h3><p class="lead"><span lang="tg">Аз ҳама тезтар, экранча дорад.</span><span lang="ru">Самый быстрый, с экраном.</span></p><div class="buyline"><p class="price">340 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Ғунҷоиши воқеӣ, 5 В</span><span lang="ru">Отдача при 5 В</span></dt><dd>12 000 мАч</dd></div><div><dt><span lang="tg">Портҳо</span><span lang="ru">Порты</span></dt><dd><span lang="tg">кабели <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span><span lang="ru">кабель <span class="nb">USB-C</span>, <span class="nb">USB-C</span>, <span class="nb">USB-A</span></span></dd></div></dl><details><summary><span><span lang="tg">Боз хусусиятҳо</span><span lang="ru">Ещё характеристики</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><dl><div><dt><span lang="tg">Андоза</span><span lang="ru">Размер</span></dt><dd>140 × 72 × 31,2 мм</dd></div><div><dt><span lang="tg">Вазн</span><span lang="ru">Вес</span></dt><dd>415 г</dd></div></dl></details><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%9F%D0%B0%D1%83%D1%8D%D1%80%D0%B1%D0%B0%D0%BD%D0%BA%20Xiaomi%2020%20000%20%D0%BC%D0%90%D1%87%2C%2067%20%D0%92%D1%82.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-ru="Повербанк Xiaomi 20 000 мАч, 67 Вт"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-label-tg="Занг задан: Пауэрбанк Xiaomi 20 000 мАч, 67 Вт" data-label-ru="Позвонить: Повербанк Xiaomi 20 000 мАч, 67 Вт"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+</div></section>
+
+<section class="band" id="laptop"><header><h2><span lang="tg">Барои ноутбук</span><span lang="ru">Для ноутбука</span></h2><p class="count"><span lang="tg">5 мол</span><span lang="ru">5 товаров</span></p></header>
+<div class="bento">
+<article class="card c4" id="hub"><figure class="pic cover"><img src="images/hub.webp" width="1100" height="707" alt="Хаби Type-C, 6 дар 1" data-tg="Хаби Type-C, 6 дар 1" data-ru="Хаб Type-C, 6 в 1" loading="lazy"></figure><div class="body wide-body"><div><h3><span lang="tg">Хаби Type-C, 6 дар 1</span><span lang="ru">Хаб Type-C, 6 в 1</span></h3><p class="lead"><span lang="tg">Як порт Type-C ба шаш порт табдил меёбад.</span><span lang="ru">Один порт Type-C превращается в шесть.</span></p><div class="buyline"><p class="price">70 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%A5%D0%B0%D0%B1%D0%B8%20Type-C%2C%206%20%D0%B4%D0%B0%D1%80%201.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Хаби Type-C, 6 дар 1" data-ru="Хаб Type-C, 6 в 1"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Хаби Type-C, 6 дар 1" data-label-tg="Занг задан: Хаби Type-C, 6 дар 1" data-label-ru="Позвонить: Хаб Type-C, 6 в 1"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div><div><dl><div><dt><span lang="tg">Экран ё телевизор</span><span lang="ru">Монитор или ТВ</span></dt><dd>HDMI</dd></div><div><dt><span lang="tg">Флешка, мышка</span><span lang="ru">Флешка, мышь</span></dt><dd>USB-A × 2</dd></div><div><dt><span lang="tg">Боз як порт</span><span lang="ru">Ещё один порт</span></dt><dd>USB-C</dd></div><div><dt><span lang="tg">Корти хотира</span><span lang="ru">Карты памяти</span></dt><dd><span lang="tg">SD ва microSD</span><span lang="ru">SD и microSD</span></dd></div><div><dt><span lang="tg">Пайвастшавӣ</span><span lang="ru">Подключение</span></dt><dd><span lang="tg">кабели Type-C</span><span lang="ru">кабель Type-C</span></dd></div></dl></div></div></article>
+<article class="card c2" id="webcam"><figure class="pic cover"><img src="images/webcam.webp" width="790" height="560" alt="Веб-камераи UGREEN CM925" data-tg="Веб-камераи UGREEN CM925" data-ru="Веб-камера UGREEN CM925" loading="lazy"></figure><div class="body"><h3><span lang="tg">Веб-камераи UGREEN CM925</span><span lang="ru">Веб-камера UGREEN CM925</span></h3><p class="lead"><span lang="tg">Видеозанг равшантар аз камераи ноутбук.</span><span lang="ru">Видеосвязь чётче, чем с камеры ноутбука.</span></p><div class="buyline"><p class="price">175 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt>Видео</dt><dd><span lang="tg">1080p Full HD, 30 <span class="nb">кадр/с</span></span><span lang="ru">1080p Full HD, 30 <span class="nb">кадров/с</span></span></dd></div><div><dt>Микрофон</dt><dd><span lang="tg">2, то 3 метр мешунавад</span><span lang="ru">2, слышат до 3 метров</span></dd></div><div><dt><span lang="tg">Гардиш</span><span lang="ru">Поворот</span></dt><dd><span lang="tg">360°, ба поён 90°</span><span lang="ru">360°, вниз 90°</span></dd></div></dl><details><summary><span><span lang="tg">Боз хусусиятҳо</span><span lang="ru">Ещё характеристики</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><dl><div><dt><span lang="tg">Пайвастшавӣ</span><span lang="ru">Подключение</span></dt><dd><span lang="tg">USB, кабел 1,5 метр</span><span lang="ru">USB, кабель 1,5 метра</span></dd></div><div><dt><span lang="tg">Андоза</span><span lang="ru">Размер</span></dt><dd>90 × 58 × 52 мм</dd></div><div><dt>Система</dt><dd>Windows 7+, macOS, Linux, Android 5+</dd></div><div><dt><span lang="tg">Ранг</span><span lang="ru">Цвет</span></dt><dd><span lang="tg">сиёҳ</span><span lang="ru">чёрный</span></dd></div></dl></details><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%92%D0%B5%D0%B1-%D0%BA%D0%B0%D0%BC%D0%B5%D1%80%D0%B0%D0%B8%20UGREEN%20CM925.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Веб-камераи UGREEN CM925" data-ru="Веб-камера UGREEN CM925"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Веб-камераи UGREEN CM925" data-label-tg="Занг задан: Веб-камераи UGREEN CM925" data-label-ru="Позвонить: Веб-камера UGREEN CM925"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card c2" id="mouse"><figure class="pic cut"><img src="images/mouse.webp" width="736" height="1100" alt="Мышкаи бесими Xiaomi" data-tg="Мышкаи бесими Xiaomi" data-ru="Беспроводная мышь Xiaomi" loading="lazy"></figure><div class="body"><h3><span lang="tg">Мышкаи бесими Xiaomi</span><span lang="ru">Беспроводная мышь Xiaomi</span></h3><p class="lead"><span lang="tg">Ангушти калон такягоҳи худро дорад, садои клик паст аст.</span><span lang="ru">Опора для большого пальца и тихий клик.</span></p><div class="buyline"><p class="price">110 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Модел</span><span lang="ru">Модель</span></dt><dd>Comfort Edition</dd></div><div><dt><span lang="tg">Пайвастшавӣ</span><span lang="ru">Подключение</span></dt><dd><span lang="tg">2,4 ГГц, қабулкунак дар дохил</span><span lang="ru">2,4 ГГц, приёмник внутри</span></dd></div><div><dt>Сенсор</dt><dd>1200 DPI</dd></div></dl><details><summary><span><span lang="tg">Боз хусусиятҳо</span><span lang="ru">Ещё характеристики</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><dl><div><dt><span lang="tg">Батарея</span><span lang="ru">Батарейка</span></dt><dd>1 × AA</dd></div><div><dt><span lang="tg">Андоза</span><span lang="ru">Размер</span></dt><dd>111,2 × 74,5 × 40,6 мм</dd></div><div><dt><span lang="tg">Вазн</span><span lang="ru">Вес</span></dt><dd><span lang="tg">62 г бе батарея</span><span lang="ru">62 г без батарейки</span></dd></div><div><dt>Система</dt><dd>Windows 10, macOS 10.13+</dd></div></dl></details><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B0%D0%B8%20%D0%B1%D0%B5%D1%81%D0%B8%D0%BC%D0%B8%20Xiaomi.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Мышкаи бесими Xiaomi" data-ru="Беспроводная мышь Xiaomi"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Мышкаи бесими Xiaomi" data-label-tg="Занг задан: Мышкаи бесими Xiaomi" data-label-ru="Позвонить: Беспроводная мышь Xiaomi"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+<article class="card c4" id="bag"><div class="pair"><figure class="pic cut"><img src="images/bag-outside.webp" width="1025" height="1100" alt="Сумка барои ноутбук" data-tg="Сумка барои ноутбук" data-ru="Сумка для ноутбука" loading="lazy"></figure><figure class="pic cover"><img src="images/bag-inside.webp" width="800" height="800" alt="Дарунаш: кисаҳои тӯрӣ барои мышка ва зарядник, ҷои ноутбук" data-tg="Дарунаш: кисаҳои тӯрӣ барои мышка ва зарядник, ҷои ноутбук" data-ru="Внутри: сетчатые карманы для мыши и зарядки, место для ноутбука" loading="lazy"></figure></div><div class="body wide-body"><div><h3><span lang="tg">Сумка барои ноутбук</span><span lang="ru">Сумка для ноутбука</span></h3><p class="lead"><span lang="tg">Ноутбук ҷойи худро дорад, зарядник ва мышка кисаи алоҳида.</span><span lang="ru">У ноутбука своё место, для зарядки и мыши отдельный карман.</span></p><div class="buyline"><p class="price">120 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%A1%D1%83%D0%BC%D0%BA%D0%B0%20%D0%B1%D0%B0%D1%80%D0%BE%D0%B8%20%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Сумка барои ноутбук" data-ru="Сумка для ноутбука"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Сумка барои ноутбук" data-label-tg="Занг задан: Сумка барои ноутбук" data-label-ru="Позвонить: Сумка для ноутбука"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div><div><dl><div><dt>Ноутбук</dt><dd><span lang="tg">14 дюйм</span><span lang="ru">14 дюймов</span></dd></div><div><dt><span lang="tg">Берунаш</span><span lang="ru">Снаружи</span></dt><dd>микрофибра</dd></div><div><dt><span lang="tg">Дарунаш</span><span lang="ru">Внутри</span></dt><dd><span lang="tg">полиэстер ва велюр</span><span lang="ru">полиэстер и велюр</span></dd></div><div><dt><span lang="tg">Кушодашавӣ</span><span lang="ru">Раскрывается</span></dt><dd><span lang="tg">пурра, 360°</span><span lang="ru">полностью, 360°</span></dd></div><div><dt><span lang="tg">Ранг</span><span lang="ru">Цвет</span></dt><dd><span lang="tg">хокистарӣ</span><span lang="ru">серый</span></dd></div><div><dt><span lang="tg">Дар сурат</span><span lang="ru">На фото</span></dt><dd><span lang="tg">намуна, ранг каме фарқ мекунад</span><span lang="ru">пример, оттенок может отличаться</span></dd></div></dl></div></div></article>
+<article class="card c6 side" id="cooler"><figure class="pic cut"><img src="images/cooler.webp" width="1100" height="682" alt="Кулер барои ноутбук" data-tg="Кулер барои ноутбук" data-ru="Кулер для ноутбука" loading="lazy"></figure><div class="body"><h3><span lang="tg">Кулер барои ноутбук</span><span lang="ru">Кулер для ноутбука</span></h3><p class="lead"><span lang="tg">Барои бозӣ, монтаж ва корҳои вазнин.</span><span lang="ru">Для игр, монтажа и тяжёлых задач.</span></p><div class="buyline"><p class="price">70 <span lang="tg">сомонӣ</span><span lang="ru">сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Модел</span><span lang="ru">Модель</span></dt><dd>Mikuso <span class="nb">NCP-235,</span> <span class="nb">SHUN-1</span></dd></div><div><dt>Ноутбук</dt><dd><span lang="tg">то 17 дюйм</span><span lang="ru">до 17 дюймов</span></dd></div><div><dt>Вентилятор</dt><dd><span lang="tg">1, калон, 160 мм</span><span lang="ru">1 большой, 160 мм</span></dd></div><div><dt><span lang="tg">Чароғ</span><span lang="ru">Подсветка</span></dt><dd><span lang="tg">кабуд, LED</span><span lang="ru">синяя, LED</span></dd></div><div><dt><span lang="tg">Баландӣ</span><span lang="ru">Наклон</span></dt><dd><span lang="tg">танзим мешавад</span><span lang="ru">регулируется</span></dd></div><div><dt><span lang="tg">Барқ</span><span lang="ru">Питание</span></dt><dd><span lang="tg">аз USB, кабел дар қуттӣ</span><span lang="ru">от USB, кабель в комплекте</span></dd></div></dl><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%9A%D1%83%D0%BB%D0%B5%D1%80%20%D0%B1%D0%B0%D1%80%D0%BE%D0%B8%20%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Кулер барои ноутбук" data-ru="Кулер для ноутбука"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Кулер барои ноутбук" data-label-tg="Занг задан: Кулер барои ноутбук" data-label-ru="Позвонить: Кулер для ноутбука"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+</div></section>
+
+<section class="band" id="phone"><header><h2><span lang="tg">Барои телефон</span><span lang="ru">Для телефона</span></h2><p class="count"><span lang="tg">1 мол</span><span lang="ru">1 товар</span></p></header>
+<div class="bento">
+<article class="card c6 side" id="holder"><figure class="pic cut"><img src="images/holder.webp" width="784" height="1100" alt="Держатели телефон ба гардан" data-tg="Держатели телефон ба гардан" data-ru="Держатель телефона на шею" loading="lazy"></figure><div class="body"><h3><span lang="tg">Держатели телефон ба гардан</span><span lang="ru">Держатель телефона на шею</span></h3><p class="lead"><span lang="tg">Видео мегиред, дастҳо озод.</span><span lang="ru">Снимаете видео, руки свободны.</span></p><div class="buyline"><p class="price"><span lang="tg">аз 65 сомонӣ</span><span lang="ru">от 65 сомони</span></p><p class="stock yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="tg">Мавҷуд аст</span><span lang="ru">В наличии</span></p></div><dl><div><dt><span lang="tg">Бо зажим</span><span lang="ru">С зажимом</span></dt><dd><span lang="tg">65 сомонӣ</span><span lang="ru">65 сомони</span></dd></div><div><dt><span lang="tg">Магнитӣ</span><span lang="ru">Магнитный</span></dt><dd><span lang="tg">75 сомонӣ</span><span lang="ru">75 сомони</span></dd></div><div><dt><span lang="tg">Дар куҷо</span><span lang="ru">Где носить</span></dt><dd><span lang="tg">дар гардан</span><span lang="ru">на шее</span></dd></div><div><dt><span lang="tg">Барои чӣ</span><span lang="ru">Для чего</span></dt><dd><span lang="tg">видео аз чашми худ</span><span lang="ru">видео от первого лица</span></dd></div><div><dt><span lang="tg">Дар сурат</span><span lang="ru">На фото</span></dt><dd><span lang="tg">намуна, навъи зажимӣ</span><span lang="ru">пример, вариант с зажимом</span></dd></div></dl><div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC%3A%20%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D0%B5%D0%BB%D0%B8%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%20%D0%B1%D0%B0%20%D0%B3%D0%B0%D1%80%D0%B4%D0%B0%D0%BD.%20%D0%9C%D0%B0%D0%B2%D2%B7%D1%83%D0%B4%20%D0%B0%D1%81%D1%82%3F" target="_blank" rel="noopener" data-tg="Держатели телефон ба гардан" data-ru="Держатель телефона на шею"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Фармоиш дар Telegram</span><span lang="ru">Заказать в Telegram</span></span></a><a class="btn line sq" href="tel:+992926107200" aria-label="Занг задан: Держатели телефон ба гардан" data-label-tg="Занг задан: Держатели телефон ба гардан" data-label-ru="Позвонить: Держатель телефона на шею"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></a></div></div></article>
+</div></section>
+</div>
+</main>
+
+<footer class="end" id="contact">
+<h2><span lang="tg">Маъқул шуд? Нависед ё занг занед.</span><span lang="ru">Понравилось? Напишите или позвоните.</span></h2>
+<a class="big" href="tel:+992926107200">+992 92 610 72 00</a>
+<div class="act"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span><span lang="tg">Навиштан дар Telegram</span><span lang="ru">Написать в Telegram</span></span></a><a class="btn line" href="https://ig.me/m/avex.tj" target="_blank" rel="noopener">Direct: @avex.tj</a></div>
+<p class="fine"><span lang="tg">Avex, Хуҷанд, 9:00–21:00. Хусусият ва суратҳои Xiaomi ва Redmi аз сайти расмии mi.com, аз они UGREEN аз lulian.cn гирифта шудаанд ва ба истеҳсолкунандагон тааллуқ доранд. Ранги мол метавонад фарқ кунад, пеш аз харид пурсед.</span><span lang="ru">Avex, Худжанд, 9:00–21:00. Характеристики и изображения Xiaomi и Redmi взяты с официального сайта mi.com, UGREEN с lulian.cn, и принадлежат производителям. Цвет товара может отличаться, уточняйте перед покупкой.</span></p>
+</footer>
+
+<div class="bar" role="group" aria-label="Фармоиш" data-label-tg="Фармоиш" data-label-ru="Заказ"><a class="btn tg" href="https://t.me/+992926107200?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%21%20%D0%9C%D0%B5%D1%85%D0%BE%D2%B3%D0%B0%D0%BC%20%D1%84%D0%B0%D1%80%D0%BC%D0%BE%D0%B8%D1%88%20%D0%B4%D0%B8%D2%B3%D0%B0%D0%BC." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>Telegram</span></a><a class="btn line" href="tel:+992926107200"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span><span lang="tg">Занг задан</span><span lang="ru">Позвонить</span></span></a></div>
+
+<script>
+const root = document.documentElement;
+const each = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+
+/* ---------- Telegram links ----------
+   The message is rewritten when the language changes. */
+const MSG = {
+  tg: (p) => (p ? `Салом! Мехоҳам фармоиш диҳам: ${p}. Мавҷуд аст?` : 'Салом! Мехоҳам фармоиш диҳам.'),
+  ru: (p) => (p ? `Здравствуйте! Хочу заказать: ${p}. Есть в наличии?` : 'Здравствуйте! Хочу сделать заказ.'),
+};
+function tgText(a) {
+  const lang = root.dataset.lang;
+  const url = new URL(a.href);
+  a.href = `${url.origin}${url.pathname}?text=${encodeURIComponent(MSG[lang](a.dataset[lang] || ''))}`;
+}
+
+/* ---------- Language: both languages are in the HTML, CSS shows one ---------- */
+const buttons = document.querySelectorAll('.lang button');
+const titles = {
+  tg: 'Avex: аксессуар барои телефон ва ноутбук, Хуҷанд',
+  ru: 'Avex: аксессуары для телефона и ноутбука, Худжанд',
+};
+function setLang(lang) {
+  root.lang = root.dataset.lang = lang;
+  document.title = titles[lang];
+  each('img[data-tg]', (i) => { i.alt = i.dataset[lang]; });
+  each('[data-label-tg]', (el) => el.setAttribute('aria-label', lang === 'ru' ? el.dataset.labelRu : el.dataset.labelTg));
+  each('a.tg', tgText);
+  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
+  try { localStorage.setItem('avex-lang', lang); } catch {}
+}
+buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)));
+setLang(root.dataset.lang === 'ru' ? 'ru' : 'tg');
+
+/* ---------- Categories: a button leaves one section, a link to a hidden one shows all ---------- */
+const catalog = document.getElementById('catalog');
+const chips = document.querySelectorAll('.chips button');
+function setCat(cat) {
+  each('.catalog .band', (s) => { s.hidden = cat !== 'all' && s.id !== cat; });
+  catalog.classList.toggle('one', cat !== 'all');
+  chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+}
+chips.forEach((b) => b.addEventListener('click', () => {
+  setCat(b.dataset.cat);
+  const bar = b.parentElement;
+  bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2 });
+  const top = catalog.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top);
+  if (top < 0) scrollBy({ top, behavior: 'instant' });
+}));
+each('a[href^="#"]', (a) => a.addEventListener('click', () => {
+  if (document.querySelector(a.hash)?.closest('[hidden]')) setCat('all');
+}));
+
+/* ---------- Pictures that change: the numbered intro and the price list ---------- */
+const byId = (id) => document.getElementById(id);
+function fill(prefix, id) {
+  const card = byId(id);
+  const order = card.querySelector('a.tg');
+  const link = byId(`${prefix}-tg`);
+  byId(`${prefix}-price`).innerHTML = card.querySelector('.price').innerHTML;
+  byId(`${prefix}-name`).innerHTML = document.querySelector(`.list a[href="#${id}"] .n`).innerHTML;
+  link.dataset.tg = order.dataset.tg;
+  link.dataset.ru = order.dataset.ru;
+  tgText(link);
+}
+function swap(img, from, done) {
+  const next = new Image();
+  next.src = from.dataset.img;
+  next.decode().catch(() => {}).then(() => {
+    if (done() === false) return;
+    img.width = from.dataset.w;
+    img.height = from.dataset.h;
+    img.src = from.dataset.img;
+    img.classList.remove('in');
+    void img.offsetWidth;
+    img.classList.add('in');
+  });
+}
+
+/* Intro: 01 to 04 */
+const pages = [...document.querySelectorAll('.pager button')];
+const nowImg = byId('now-img');
+pages.forEach((page) => page.addEventListener('click', () => {
+  if (page.getAttribute('aria-pressed') === 'true') return;
+  pages.forEach((p) => p.setAttribute('aria-pressed', String(p === page)));
+  swap(nowImg, page, () => {
+    if (page.getAttribute('aria-pressed') !== 'true') return false;
+    fill('now', page.dataset.id);
+    byId('now-lead').innerHTML = byId(page.dataset.id).querySelector('.lead').innerHTML;
+    nowImg.dataset.tg = page.dataset.labelTg;
+    nowImg.dataset.ru = page.dataset.labelRu;
+    nowImg.alt = nowImg.dataset[root.dataset.lang];
+  });
+}));
+
+/* Price list: the row under the pointer shows its picture */
+const stageImg = byId('stage-img');
+const links = [...document.querySelectorAll('.list a')];
+let current = links.find((a) => a.dataset.img === stageImg.getAttribute('src'));
+current.classList.add('on');
+function show(link) {
+  if (link === current) return;
+  current.classList.remove('on');
+  link.classList.add('on');
+  current = link;
+  swap(stageImg, link, () => {
+    if (current !== link) return false;
+    stageImg.parentElement.className = `pic ${link.dataset.kind}`;
+    fill('stage', link.hash.slice(1));
+  });
+}
+links.forEach((link) => {
+  link.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(link); });
+  link.addEventListener('focus', () => show(link));
+});
+</script>
+</body>
+</html>
